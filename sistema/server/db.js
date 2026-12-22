@@ -15,6 +15,7 @@ pg.types.setTypeParser(20, Number);
 export const conexion = {
   host: process.env.DB_HOST, port: Number(process.env.DB_PORT || 5432),
   user: process.env.DB_USER, password: process.env.DB_PASSWORD,
+    ssl: process.env.VERCEL ? true : undefined,
 };
 export const nombreBD = process.env.DB_NAME || process.env.PGDATABASE || 'muelitas';
 export const pool = new pg.Pool({ ...conexion, database: nombreBD });
