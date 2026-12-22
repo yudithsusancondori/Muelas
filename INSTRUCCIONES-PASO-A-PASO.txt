@@ -1,0 +1,218 @@
+﻿=====================================================================
+  MUELITAS - COMO INSTALARLO EN OTRA COMPUTADORA (WINDOWS)
+=====================================================================
+
+QUE HAY EN ESTA CARPETA
+
+  sistema\          Todo el código (frontend, backend y librerías)
+  base-de-datos\    muelitas.sql (tus datos) y restaurar-base.bat
+
+  Dentro de "sistema":
+    public\         FRONTEND: páginas, estilos, fotos
+    server\         BACKEND: servidor y conexión a PostgreSQL
+    .env            Datos de conexión (usuario, contraseña, puerto)
+
+IMPORTANTE: sigue los pasos EN ORDEN. La base de datos va antes de
+encender el sistema.
+
+
+---------------------------------------------------------------------
+PASO 1. INSTALAR LOS PROGRAMAS (una sola vez)
+---------------------------------------------------------------------
+
+  1. Node.js, versión 22 o más nueva (elige "LTS"):
+        https://nodejs.org
+  2. PostgreSQL, de preferencia la versión 19, igual a la de origen:
+        https://www.postgresql.org/download/windows/
+     Al instalar, pon de contraseña 123456 y deja el puerto 5432.
+  3. Visual Studio Code:
+        https://code.visualstudio.com
+
+  Si ya los tienes, pasa al paso 2.
+
+
+---------------------------------------------------------------------
+PASO 2. DESCOMPRIMIR
+---------------------------------------------------------------------
+
+  Clic derecho en muelitas-entrega.zip > Extraer todo.
+  Estas instrucciones suponen que quedó en:
+
+        C:\muelitas-entrega
+
+  No lo abras desde dentro del .zip: primero hay que extraerlo.
+
+
+---------------------------------------------------------------------
+PASO 3. SUBIR LA BASE DE DATOS A POSTGRESQL
+---------------------------------------------------------------------
+
+  FORMA FACIL
+    Entra a la carpeta "base-de-datos" y haz doble clic en:
+
+        restaurar-base.bat
+
+    Debe terminar con:  LISTO: la base "muelitas" quedo cargada.
+
+  FORMA MANUAL (con pgAdmin, si la fácil no funciona)
+    1. Abre pgAdmin y entra con la contraseña 123456.
+    2. Clic derecho en "Databases" > Create > Database.
+       Nombre: muelitas     y pulsa Save.
+    3. Clic derecho en la base "muelitas" > Query Tool.
+    4. Pulsa el icono de carpeta (Open File) y elige:
+       base-de-datos\muelitas.sql
+    5. Pulsa el botón de ejecutar (o la tecla F5).
+
+
+---------------------------------------------------------------------
+PASO 4. ABRIR EL CODIGO EN VISUAL STUDIO CODE
+---------------------------------------------------------------------
+
+  1. Abre Visual Studio Code.
+  2. Menú Archivo > Abrir carpeta (File > Open Folder).
+  3. Elige la carpeta "sistema":   C:\muelitas-entrega\sistema
+     (la carpeta "sistema", no la de afuera)
+  4. Si pregunta si confías en los autores, elige que sí.
+  5. Abre la terminal: menú Terminal > Nueva terminal.
+  6. En la flecha junto al signo + de la terminal, elige
+     "Command Prompt". Así evitas un bloqueo común de PowerShell.
+
+
+---------------------------------------------------------------------
+PASO 5. COMPROBAR EL CODIGO
+---------------------------------------------------------------------
+
+  Este proyecto usa JavaScript, que NO genera un programa compilado:
+  Node.js lo ejecuta directamente. Estos comandos cumplen ese papel:
+  preparan las librerías y revisan que todo el código esté correcto.
+
+  Escribe uno por uno y pulsa Enter:
+
+  a) Ver que Node está instalado (debe decir v22 o mayor):
+
+        node -v
+
+  b) Instalar las librerías (necesita internet; ya vienen incluidas,
+     así que sin internet puedes saltarte este comando):
+
+        npm install
+
+  c) Revisar el BACKEND:
+
+        npm run revisar:backend
+
+  d) Revisar el FRONTEND:
+
+        npm run revisar:frontend
+
+  e) O los dos juntos:
+
+        npm run build
+
+  Cada uno debe terminar en:  todo correcto
+
+
+---------------------------------------------------------------------
+PASO 6. PROBAR QUE TODO FUNCIONA (recomendado)
+---------------------------------------------------------------------
+
+        npm test
+
+  Debe decir:  pass 18   y   fail 0
+  Usa bases temporales que crea y borra sola. No toca tus datos.
+
+
+---------------------------------------------------------------------
+PASO 7. ENCENDER EL SISTEMA
+---------------------------------------------------------------------
+
+        npm start
+
+  Un solo comando enciende el backend Y el frontend juntos.
+  Debe aparecer:
+
+        Muelitas funcionando en http://localhost:3100
+
+  Abre en el navegador:   http://localhost:3100
+
+  - Para apagarlo: Ctrl + C en la terminal.
+  - No cierres la terminal mientras lo uses.
+  - También puedes encenderlo con la tecla F5 en VS Code, o con doble
+    clic en sistema\iniciar.bat (sin abrir VS Code).
+
+  SI VAS A MODIFICAR EL CODIGO usa este en lugar de npm start:
+
+        npm run dev
+
+  Reinicia el backend solo cada vez que guardas. Los cambios del
+  frontend (carpeta public) se ven recargando la página: Ctrl + F5.
+
+
+---------------------------------------------------------------------
+PASO 8. ENTRAR CON CADA USUARIO
+---------------------------------------------------------------------
+
+  Página de acceso:   http://localhost:3100/acceso
+
+    Paciente         paciente@muelitas.test
+    Doctor           doctor@muelitas.test
+    Secretaria       secretaria@muelitas.test
+    Administrador    admin@muelitas.test
+
+  Contraseña: la que dice CLAVE_INICIAL en el archivo sistema\.env
+  (salvo que la hayas cambiado desde el panel).
+
+  LISTA RAPIDA PARA VER QUE TODO FUNCIONA
+    [ ] La portada abre y se ven las fotos y los horarios libres
+    [ ] El paciente reserva una cita
+    [ ] La secretaria la ve en su agenda y la confirma
+    [ ] El doctor la ve en "Mis citas"
+    [ ] El administrador abre "Usuarios" y "Página web"
+
+
+---------------------------------------------------------------------
+PROBLEMAS Y SOLUCIONES
+---------------------------------------------------------------------
+
+  "npm no se reconoce como un comando"
+     Falta Node.js, o VS Code estaba abierto al instalarlo.
+     Cierra VS Code por completo y vuelve a abrirlo.
+
+  "la ejecución de scripts está deshabilitada en este sistema"
+     Estás en PowerShell. Cambia la terminal a "Command Prompt"
+     (paso 4, punto 6).
+
+  "No se pudo preparar la base de datos"
+     - Revisa que PostgreSQL esté encendido: tecla Windows, escribe
+       "Servicios", busca "postgresql" y pulsa Iniciar.
+     - Si la contraseña no es 123456, cámbiala en sistema\.env, en la
+       línea DB_PASSWORD.
+
+  restaurar-base.bat dice que no pudo crear la base
+     - Si la contraseña es otra: clic derecho en el .bat > Editar, y
+       cambia 123456 en la línea PGPASSWORD.
+     - Si la base "muelitas" ya existe: seguramente encendiste el
+       sistema antes del paso 3 y se creó una con datos de ejemplo.
+       Si estás seguro de que no tiene nada que quieras conservar,
+       bórrala en pgAdmin (clic derecho > Delete) y repite el paso 3.
+
+  "No se pudo abrir el puerto 3100"
+     Ya está encendido en otra ventana. Ciérrala, o cambia PORT en
+     sistema\.env por otro número, por ejemplo 3200.
+
+  Quiero abrirlo desde otra computadora o celular de la misma red
+     En sistema\.env cambia HOST=127.0.0.1 por HOST=0.0.0.0, reinicia
+     y entra con la IP de esta PC, por ejemplo http://192.168.1.20:3100
+     Antes de hacerlo, cambia las contraseñas de ejemplo.
+
+
+---------------------------------------------------------------------
+SEGURIDAD
+---------------------------------------------------------------------
+
+  Esta carpeta contiene la contraseña de PostgreSQL y los datos de los
+  pacientes. No la subas a internet ni la compartas.
+  Antes de usarlo con pacientes reales, cambia todas las contraseñas:
+  123456 es muy fácil de adivinar.
+
+=====================================================================
